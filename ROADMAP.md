@@ -4,6 +4,11 @@ What changed, when, and why. Newest first.
 
 ---
 
+### 2026-12-24 19:33 · Let search engines list the page
+
+- **What:** `dashboard/index.html` no longer says "noindex", and has a description for search results.
+- **Why:** The page is a public showcase now, so the user wants people to find it.
+
 ### 2026-12-24 18:34 · Add more employers around St. John's
 
 - **What:** 7 more companies are read live (30 in total): NordSpace, Celtx, GroundControl, Trudell
