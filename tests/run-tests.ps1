@@ -29,5 +29,10 @@ Write-Result ($companyCount -gt 0 -and $houseCount -eq $companyCount) 'the page 
 Write-Result ($errorCount -eq $companyCount) 'without internet, every company shows a clear message'
 Write-Result ($pageHtml -match 'Cannot read any job board') 'without internet, the top of the page says so'
 
+# 3. Google Search Console looks for this file to check who owns the site
+$googleFileName = 'google2997a1239b530d13.html'
+$googleFileText = [string] (Get-Content "$PSScriptRoot\..\dashboard\$googleFileName" -Raw -ErrorAction SilentlyContinue)
+Write-Result ($googleFileText.Trim() -eq "google-site-verification: $googleFileName") 'Google can check who owns the site'
+
 if ($hasFailed) { 'SOME TESTS FAILED'; exit 1 }
 'ALL TESTS PASSED'

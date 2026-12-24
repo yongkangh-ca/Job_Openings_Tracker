@@ -66,4 +66,6 @@ Nasdaq Verafin uses Nasdaq's Greenhouse board. The old Workday board is nearly e
 - Git runs all tests before each commit. Turn this on once per copy of the project:
   `git config core.hooksPath .githooks`
 
+`dashboard/google2997a1239b530d13.html` proves to Google Search Console who owns the site. Do not delete it.
+
 The title font is Caprasimo, free under the license in `dashboard/fonts/OFL.txt`.

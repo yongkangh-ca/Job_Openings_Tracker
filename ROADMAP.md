@@ -4,6 +4,12 @@ What changed, when, and why. Newest first.
 
 ---
 
+### 2026-12-24 19:43 · Add the file that proves the owner to Google
+
+- **What:** `dashboard/google2997a1239b530d13.html`, and a test that it stays there.
+- **Why:** The user wants to ask Google to list the page, and Google Search Console first checks
+  who owns the site.
+
 ### 2026-12-24 19:33 · Let search engines list the page
 
 - **What:** `dashboard/index.html` no longer says "noindex", and has a description for search results.
