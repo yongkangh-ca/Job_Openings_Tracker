@@ -1,0 +1,53 @@
+# Job openings tracker
+
+One page with the open jobs of tech companies in St. John's, NL, and links to apply.
+It is a plain website (HTML, CSS and JavaScript): there is no server program and nothing to install.
+
+## Use it
+
+Double-click `dashboard/index.html` in File Explorer. The page reads all job boards each time you
+open it, when you click **Refresh now**, and when you come back to a tab older than 30 minutes.
+
+- By default you see tech jobs in NL, or remote jobs open to Canada. These are simple word
+  rules (`dashboard/opening-labels.js`) and can be wrong. Each company shows how many jobs are hidden.
+- "New" means posted in the last 7 days. Collage gives no date, so its jobs are never new.
+- The street at the top is Jellybean Row: each house is a company, and each lit window is a
+  matching job (five at most). The dark setting of Windows turns it into a night scene.
+
+## Put it on Render
+
+1. On https://dashboard.render.com choose **New**, then **Blueprint**, and pick this repository.
+   Render reads `render.yaml` and makes a free static site.
+2. Click **Apply**, and open the address that Render shows.
+
+A static site never sleeps. Anyone with the address can see it; it holds only public job openings.
+
+## Where the openings come from
+
+| Reader in `dashboard/companies.js` | Source |
+|---|---|
+| `readGreenhouse`, `readAshby`, `readAdp`, `readCollage` | The company's own official job board |
+| `readSiliconHarbour` | siliconharbour.dev, a local job list. It can be late or incomplete |
+
+A browser may only read a job board that allows it. BambooHR does not (checked in December 2026),
+so companies that use it, like Enaimco, come from Silicon Harbour.
+Nasdaq Verafin uses Nasdaq's Greenhouse board. The old Workday board is nearly empty.
+
+## Add a company
+
+1. Open its careers page and click a job. The address shows the service, for example
+   `job-boards.greenhouse.io/colabsoftware` means `readGreenhouse` with board `colabsoftware`.
+   For ADP, the board is the `cid` value. For Silicon Harbour, it is the exact company name there.
+2. Add it to `dashboard/companies.js`.
+3. Run `tools/check-job-boards.ps1`.
+
+## Tools and tests
+
+- `Run tests.bat` runs all tests in a hidden browser (Edge or Chrome). No internet needed.
+- `powershell -ExecutionPolicy Bypass -File tools\check-job-boards.ps1` opens the real page and
+  prints what it found for each company.
+- `tools/open-page-in-hidden-browser.ps1` is the helper that both of them use.
+- Git runs all tests before each commit. Turn this on once per copy of the project:
+  `git config core.hooksPath .githooks`
+
+The title font is Caprasimo, free under the license in `dashboard/fonts/OFL.txt`.

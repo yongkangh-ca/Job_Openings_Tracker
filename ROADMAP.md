@@ -1,0 +1,49 @@
+# Roadmap
+
+What changed, when, and why. Newest first.
+
+---
+
+### 2026-12-22 22:24 · Make it a plain website without a server program
+
+- **What:** The Python program is gone. The scripts in `dashboard/` now read the job boards from the
+  visitor's browser. `companies.js` replaces `config/companies.json`, and `render.yaml` describes a
+  static site. Tests run in a hidden Edge or Chrome (`tests/run-tests.ps1`), and
+  `tools/check-job-boards.ps1` checks the live page.
+- **Why:** The user wanted a site with only a frontend. It opens with a double-click, and on Render
+  it never sleeps.
+- **What was lost:** BambooHR does not allow reading from a browser, so Enaimco, Vision33, trophi.ai,
+  Sequence Bio, BreatheSuite and ClearRisk now come from Silicon Harbour, which can be incomplete.
+
+### 2026-12-22 22:16 · Show only jobs and links, and make it ready for Render
+
+- **What:** The application status, the notes and the saved file are gone.
+  `tracker/openings_store.py` became `tracker/current_openings.py`, which keeps openings in memory.
+  A visit starts a refresh when the list is over 30 minutes old; there is no timer any more.
+  New `render.yaml` describes a free Render service, and `launch_dashboard.py` uses Render's port.
+- **Why:** The user only wants the job list and the links, and wants to put the page on Render.
+  A free service there loses its files and sleeps, and without private data it needs no login.
+- **What was lost:** jobs without a date (BambooHR and Collage) are never marked as new, because
+  that needed a saved history. A job that a company removes is gone at once.
+
+### 2026-12-22 21:33 · Draw the dashboard as Jellybean Row and add an icon
+
+- **What:** The page top is now a picture: Signal Hill, Cabot Tower, the harbour, and a street where
+  each house is a company and lit windows show its matching jobs. Clicking a house goes to that
+  company. The dark setting shows the same scene at night. Files: `dashboard/` (new `icon.svg` and
+  `fonts/`), and `tracker/dashboard_server.py` serves the new files. A new test checks that every
+  file the page uses is served.
+- **Why:** The user found the first look too stiff and asked for something more artistic, and an icon.
+- **Left out on purpose:** the font is kept in the project, so the page still loads nothing from
+  other websites.
+
+### 2026-12-22 21:26 · Add a dashboard for job openings in St. John's
+
+- **What:** First version. `config/companies.json` lists 23 companies. `tracker/` reads their job
+  boards every 30 minutes, remembers openings, and serves the page in `dashboard/` on this
+  computer only. Tests are in `tests/`, a live check is `tools/check_job_boards.py`.
+- **Why:** The user wants to see the live openings of good tech companies in St. John's, above all
+  Verafin and CoLab, and get applications ready.
+- **Left out on purpose:** company sites that block programs are not forced. They come from
+  Silicon Harbour (a local job list) or are links to check by hand. Nasdaq's old Workday board is
+  not used: Verafin's careers page now points to Greenhouse.

@@ -1,0 +1,181 @@
+/* The look of the dashboard (index.html): Jellybean Row in St. John's.
+   By day in the light setting of Windows, by night in the dark setting. */
+
+@font-face {
+  font-family: "Caprasimo";
+  src: url("fonts/Caprasimo-Regular.ttf");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #101a2b);
+  --panel: light-dark(#17627a, #0b3145);
+  --field: light-dark(#ffffff, #18263c);
+  --text: light-dark(#14303d, #eef3f6);
+  --quiet-text: light-dark(#4d6570, #a9bac6);
+  --line: light-dark(#cfdde2, #2c3f58);
+  --link: light-dark(#0f5f7d, #86d0e6);
+  --sunlight: #ffd34d;
+  --error: light-dark(#b3261e, #ffa59e);
+
+  --sky-top: light-dark(#8fd0dc, #0d1730);
+  --sky-bottom: light-dark(#fbe3cf, #3a4a7a);
+  --sun: light-dark(#fff6d8, #f4efd9);
+  --cloud: light-dark(#ffffff, #33436e);
+  --far-hill: light-dark(#8fbfb8, #26365c);
+  --hill: light-dark(#3d8068, #1b3a44);
+  --hill-shade: light-dark(#2f6856, #142d37);
+  --sea: light-dark(#2f8ba3, #163f5c);
+  --ripple: light-dark(#8ccbd6, #3c7391);
+  --stone: light-dark(#c9a58c, #7d6d73);
+  --stone-shade: light-dark(#a07d68, #5a4f59);
+  --foundation: light-dark(#7c8790, #3a4659);
+  --trim: light-dark(#ffffff, #d9dfe8);
+  --unlit-window: light-dark(#35566a, #14233a);
+  --title-font: "Caprasimo", Georgia, serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.title-area, .street-help, #filters, main { padding-inline: max(16px, calc((100vw - 1120px) / 2)); }
+
+h1, h2 { margin: 0; font-family: var(--title-font); font-weight: 400; line-height: 1.1; }
+h1 { font-size: clamp(36px, 5vw, 52px); }
+h2 { font-size: 24px; }
+a { color: var(--link); }
+
+button, select, input {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+}
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.7; }
+:focus-visible { outline: 3px solid var(--sunlight); outline-offset: 2px; box-shadow: 0 0 0 2px #14303d; }
+
+/* The picture: sky, hill and harbour behind, the street of houses in front */
+header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+  min-height: 440px;
+  overflow: hidden;
+  background: linear-gradient(var(--sky-top), var(--sky-bottom) 75%);
+}
+.scenery { position: absolute; inset: 0; width: 100%; height: 100%; }
+.title-area { position: relative; padding-top: 32px; }
+#summary { margin: 8px 0 16px; font-size: 18px; }
+.refresh-area { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+#refresh-button { border: 0; padding-inline: 20px; background: #d8392f; color: #ffffff; font-weight: 600; }
+#refresh-state { margin: 0; }
+
+.sun { fill: var(--sun); }
+.stars { fill: light-dark(transparent, #f4efd9); }
+.cloud { fill: var(--cloud); }
+.far-hill { fill: var(--far-hill); }
+.sea { fill: var(--sea); }
+.ripples { fill: none; stroke: var(--ripple); stroke-width: 3; stroke-linecap: round; }
+.sail { fill: var(--trim); }
+.hull { fill: #d8392f; }
+.signal-hill { fill: var(--hill); }
+.hill-shade { fill: var(--hill-shade); }
+.tower-stone { fill: var(--stone); }
+.tower-shade { fill: var(--stone-shade); }
+.tower-window { fill: light-dark(#5a4336, #ffd34d); }
+.flag-pole { stroke: var(--text); stroke-width: 2; }
+.flag { fill: #d8392f; }
+.boat { animation: rock-boat 5s ease-in-out infinite alternate; transform-origin: 643px 350px; }
+@keyframes rock-boat { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(3px); } }
+
+/* On a small screen the street is wider than the page, so it scrolls sideways */
+#street {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-top: 12px;
+}
+.street-house { display: flex; flex: 1 0 46px; flex-direction: column; transition: transform 0.15s; }
+.street-house:hover, .street-house:focus-visible { transform: translateY(-8px); }
+.street-house:focus-visible { outline-offset: -4px; }
+.foundation { flex: none; background: var(--foundation); }
+
+.house { display: block; width: 100%; }
+.wall { fill: var(--wall-color); }
+.wall-shade { fill: #00000038; }
+.boards { stroke: #0000001f; stroke-width: 1; }
+.trim { fill: var(--trim); }
+.trim-line { fill: none; stroke: var(--trim); stroke-width: 3; }
+.slate { fill: light-dark(#3b4a58, #26324a); }
+.window, .attic-window { fill: var(--unlit-window); stroke: var(--trim); stroke-width: 2; }
+.window.lit { fill: var(--sunlight); }
+.window-bars { stroke: var(--trim); stroke-width: 1.5; }
+.door { fill: var(--door-color); stroke: var(--trim); stroke-width: 2; }
+.door-knob { fill: var(--sunlight); }
+
+.street-help { margin: 0; padding-block: 10px; background: #14303d; color: #ffffff; font-size: 15px; }
+
+#filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding-block: 16px 20px; background: var(--panel); color: #ffffff; }
+#filters label { display: grid; gap: 4px; font-size: 15px; }
+#filters .search-label { flex: 1 1 200px; }
+#filters .checkbox-label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+#new-filter { width: 20px; min-height: 20px; accent-color: var(--sunlight); }
+
+main { padding-block: 12px 0; }
+section { padding-block: 28px; border-bottom: 1px solid var(--line); scroll-margin-top: 8px; }
+.company { display: grid; grid-template-columns: 300px 1fr; gap: 12px 40px; }
+.company-heading { display: grid; grid-template-columns: 56px 1fr; align-content: start; align-items: end; gap: 16px; }
+.company-count { margin: 4px 0 0; }
+.company-source, .company-error { margin: 4px 0 0; font-size: 14px; color: var(--quiet-text); }
+.company-error { color: var(--error); }
+.company:target h2 { text-decoration: underline 4px var(--sunlight); text-underline-offset: 5px; }
+
+.openings { margin: 0; padding: 0; list-style: none; }
+.opening { padding-block: 10px; }
+.opening:first-child { padding-top: 0; }
+.opening-title { font-size: 17px; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.opening-details { margin: 0; font-size: 14px; color: var(--quiet-text); }
+.new-badge { margin-left: 6px; border-radius: 6px; padding: 1px 8px; font-size: 13px; background: var(--sunlight); color: #14303d; }
+.show-hidden { border: 0; padding: 6px 0; background: none; color: var(--link); text-align: left; }
+
+.by-hand { border: 0; padding-bottom: 56px; }
+#check-by-hand { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+
+/* Here the sky is too narrow for the title and everything else, so some of it goes away */
+@media (max-width: 1040px) {
+  .sun, .cloud.near-title { display: none; }
+}
+@media (max-width: 760px) {
+  /* A taller sky keeps the text above Cabot Tower */
+  header { min-height: 600px; }
+  .cloud { display: none; }
+  .scenery { top: auto; bottom: 0; height: 460px; }
+}
+@media (max-width: 860px) {
+  .company { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .boat { animation: none; }
+  .street-house { transition: none; }
+}

@@ -1,0 +1,9 @@
+<!-- The icon in the browser tab: one house of Jellybean Row with a light in the window. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#17627a"/>
+  <path d="M12 30 32 9l20 21v34H12z" fill="#d8392f"/>
+  <path d="M43 20.5 52 30v34h-9z" fill="#a82a24"/>
+  <path d="M8 32 32 7l24 25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 35h13v15H17z" fill="#ffd34d" stroke="#fff" stroke-width="3"/>
+  <path d="M36 64V38h11v26" fill="#123f5a" stroke="#fff" stroke-width="3"/>
+</svg>

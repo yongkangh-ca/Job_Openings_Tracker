@@ -1,0 +1,8 @@
+# Tells Render (render.com) how to publish this website. See "Put it on Render" in README.md.
+services:
+  - type: web
+    name: st-johns-tech-jobs
+    runtime: static
+    # There is nothing to build, but Render wants a command here
+    buildCommand: echo "Nothing to build"
+    staticPublishPath: ./dashboard

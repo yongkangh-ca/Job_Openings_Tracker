@@ -1,0 +1,8 @@
+#!/bin/sh
+# Git runs this before every commit: it runs all tests and stops the
+# commit if any fail. Turned on once per clone with:
+#   git config core.hooksPath .githooks
+if ! powershell -NoProfile -ExecutionPolicy Bypass -File tests/run-tests.ps1 > /dev/null 2>&1; then
+    echo "Tests failed, so the commit was stopped. Double-click 'Run tests.bat' to see why."
+    exit 1
+fi
