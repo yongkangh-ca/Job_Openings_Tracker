@@ -1,9 +1,12 @@
-// Decides if an opening is a tech job, if a person in St. John's can do it, and if it is new.
+// Decides if an opening is a tech job, if a person in St. John's can do it, if it is new,
+// and if it may be closed already.
 //
 // These are simple word rules, so they are sometimes wrong. The page always
 // shows how many openings its filters hide, so nothing disappears silently.
 
 const NEW_FOR_DAYS = 7;
+// Silicon Harbour confirms openings daily; a few missed days can be a weekend or a small problem
+const UNCONFIRMED_AFTER_DAYS = 3;
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 
 const TECH_WORDS = new RegExp(
@@ -44,6 +47,10 @@ function findPlace(location) {
     if (namesNoPlace || OPEN_TO_CANADA_WORDS.test(place)) return 'remote';
   }
   return 'elsewhere';
+}
+
+function isUnconfirmedDate(confirmedAt, now) {
+  return confirmedAt !== null && now - confirmedAt > UNCONFIRMED_AFTER_DAYS * MILLISECONDS_PER_DAY;
 }
 
 function isNewDate(publishedAt, now) {

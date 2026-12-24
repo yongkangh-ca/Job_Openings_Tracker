@@ -34,12 +34,16 @@ async function refreshCompany(state, downloader) {
 }
 
 function addLabels(opening, company, now = new Date()) {
+  const isUnconfirmed = isUnconfirmedDate(opening.confirmedAt, now);
   return {
     ...opening,
+    // The link of a closed job is often dead, but the careers page always tells the truth
+    url: isUnconfirmed ? company.careersUrl : opening.url,
+    isUnconfirmed,
     companyName: company.name,
     isTech: isTechTitle(opening.title),
     place: findPlace(opening.location),
-    isNew: isNewDate(opening.publishedAt, now),
+    isNew: !isUnconfirmed && isNewDate(opening.publishedAt, now),
   };
 }
 

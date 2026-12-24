@@ -31,3 +31,22 @@ test('an answer in a new format gives a message, not an empty list', async () =>
   await refreshAll(states, makeFakeDownloader({ acme: { positions: [] } }), () => {});
   checkEqual(states[0].error.includes('changed its format'), true);
 });
+
+test('an opening that nobody confirmed lately links to the careers page', async () => {
+  const company = {
+    name: 'Acme', reader: readSiliconHarbour, board: 'Acme', careersUrl: 'https://acme/careers',
+  };
+  const job = { title: 'Dev', companyName: 'Acme', url: 'https://acme/job' };
+  const data = [
+    { ...job, updatedAt: '2020-01-01T00:00:00Z' },
+    { ...job, updatedAt: new Date().toISOString() },
+  ];
+  const states = makeCompanyStates([company]);
+  const answers = { siliconharbour: { data, pagination: { hasMore: false } } };
+  await refreshAll(states, makeFakeDownloader(answers), () => {});
+  checkEqual(states[0].openings.map((opening) => opening.isUnconfirmed), [true, false]);
+  checkEqual(
+    states[0].openings.map((opening) => opening.url),
+    ['https://acme/careers', 'https://acme/job'],
+  );
+});

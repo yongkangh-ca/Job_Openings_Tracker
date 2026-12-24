@@ -35,3 +35,10 @@ test('an opening is new for seven days, and never without a date', () => {
   checkEqual(isNewDate(new Date('2026-12-14T00:00:00Z'), now), false);
   checkEqual(isNewDate(null, now), false);
 });
+
+test('an opening is unconfirmed after three days, but not when nobody gives a date', () => {
+  const now = new Date('2026-12-24T00:00:00Z');
+  checkEqual(isUnconfirmedDate(new Date('2026-12-14T00:00:00Z'), now), true);
+  checkEqual(isUnconfirmedDate(new Date('2026-12-23T00:00:00Z'), now), false);
+  checkEqual(isUnconfirmedDate(null, now), false);
+});

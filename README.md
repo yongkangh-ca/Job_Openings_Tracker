@@ -22,6 +22,8 @@ open it, when you click **Refresh now**, and when you come back to a tab older t
 - By default you see tech jobs in NL, or remote jobs open to Canada. These are simple word
   rules (`dashboard/opening-labels.js`) and can be wrong. Each company shows how many jobs are hidden.
 - "New" means posted in the last 7 days. Collage gives no date, so its jobs are never new.
+- **May be closed** means that Silicon Harbour has not confirmed the job for over 3 days. Its link
+  then goes to the company's careers page, because the page of a closed job is often gone.
 - The street at the top is Jellybean Row: each house is a company, and each lit window is a
   matching job (five at most). The dark setting of Windows turns it into a night scene.
 
@@ -55,8 +57,8 @@ Nasdaq Verafin uses Nasdaq's Greenhouse board. The old Workday board is nearly e
 ## Tools and tests
 
 - `Run tests.bat` runs all tests in a hidden browser (Edge or Chrome). No internet needed.
-- `powershell -ExecutionPolicy Bypass -File tools\check-job-boards.ps1` opens the real page and
-  prints what it found for each company.
+- `powershell -ExecutionPolicy Bypass -File tools\check-job-boards.ps1` opens the real page,
+  prints what it found for each company, and reports dead links.
 - `tools/open-page-in-hidden-browser.ps1` is the helper that both of them use.
 - Git runs all tests before each commit. Turn this on once per copy of the project:
   `git config core.hooksPath .githooks`

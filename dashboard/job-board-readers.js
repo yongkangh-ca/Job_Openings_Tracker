@@ -26,7 +26,8 @@ async function readOpenings(company, downloader) {
 }
 
 // Gives every opening the same shape. Only title and url must be there.
-function makeOpening({ title, url, location, department, date, dateWord, description }) {
+function makeOpening(details) {
+  const { title, url, location, department, date, dateWord, description, confirmedDate } = details;
   if (!title || !url) throw new Error('An opening has no title or no link.');
   return {
     title: cleanText(title),
@@ -36,6 +37,8 @@ function makeOpening({ title, url, location, department, date, dateWord, descrip
     publishedAt: parseDate(date),
     dateWord: dateWord ?? 'Posted',
     description: cleanText(description),
+    // Only for second-hand openings: when the job list last saw it on the company's own site
+    confirmedAt: parseDate(confirmedDate),
   };
 }
 
@@ -172,5 +175,7 @@ function makeSiliconHarbourOpening(job) {
     // Without a posting date, use the day Silicon Harbour found the job
     date: job.postedAt || job.createdAt,
     dateWord: job.postedAt ? 'Posted' : 'Listed',
+    // Silicon Harbour checks every company daily. This date stops when its check of a company fails.
+    confirmedDate: job.updatedAt,
   });
 }

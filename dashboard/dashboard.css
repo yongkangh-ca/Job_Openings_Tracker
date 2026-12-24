@@ -155,7 +155,8 @@ section { padding-block: 28px; border-bottom: 1px solid var(--line); scroll-marg
 .opening:first-child { padding-top: 0; }
 .opening-title { font-size: 17px; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .opening-details { margin: 0; font-size: 14px; color: var(--quiet-text); }
-.new-badge { margin-left: 6px; border-radius: 6px; padding: 1px 8px; font-size: 13px; background: var(--sunlight); color: #14303d; }
+.new-badge, .unconfirmed-badge { margin-left: 6px; border-radius: 6px; padding: 1px 8px; font-size: 13px; background: var(--sunlight); color: #14303d; }
+.unconfirmed-badge { background: var(--line); color: var(--text); }
 .show-hidden { border: 0; padding: 6px 0; background: none; color: var(--link); text-align: left; }
 
 .by-hand { border: 0; padding-bottom: 56px; }

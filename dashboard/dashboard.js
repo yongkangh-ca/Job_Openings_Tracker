@@ -158,6 +158,7 @@ function makeOpeningItem(opening) {
   find('.opening-title').textContent = opening.title;
   setLink(find('.opening-title'), opening.url);
   find('.new-badge').hidden = !opening.isNew;
+  find('.unconfirmed-badge').hidden = !opening.isUnconfirmed;
   find('.opening-details').textContent = describeOpening(opening);
   return item;
 }
@@ -166,7 +167,10 @@ function describeOpening(opening) {
   const date = opening.publishedAt
     ? `${opening.dateWord} ${opening.publishedAt.toLocaleDateString()}`
     : '';
-  return [opening.location || 'Place not given', opening.department, date]
+  const warning = opening.isUnconfirmed
+    ? `Last confirmed ${opening.confirmedAt.toLocaleDateString()}, so the link goes to the careers page`
+    : '';
+  return [opening.location || 'Place not given', opening.department, date, warning]
     .filter(Boolean)
     .join(' \u00b7 ');
 }

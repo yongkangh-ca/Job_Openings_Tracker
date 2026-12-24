@@ -4,6 +4,15 @@ What changed, when, and why. Newest first.
 
 ---
 
+### 2026-12-24 18:25 · Mark jobs that may be closed and check for dead links
+
+- **What:** An opening from Silicon Harbour that was not confirmed for over 3 days now says
+  "May be closed" and links to the company's careers page (`dashboard/refresh.js`,
+  `dashboard/opening-labels.js`). `tools/check-job-boards.ps1` also tests every link on the page.
+- **Why:** The user found a dead link: Genesis had removed its job, but Silicon Harbour still listed
+  it. Its daily check of Genesis and Kraken Robotics had stopped on 2026-12-14.
+- **Why not hide them:** at least one of the Kraken Robotics jobs was still open on its own site.
+
 ### 2026-12-24 18:10 · Show the live page and screenshots in the README
 
 - **What:** `README.md` starts with the address of the live page and two screenshots (`docs/`).
