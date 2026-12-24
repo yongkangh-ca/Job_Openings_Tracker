@@ -4,6 +4,12 @@ What changed, when, and why. Newest first.
 
 ---
 
+### 2026-12-24 18:10 · Show the live page and screenshots in the README
+
+- **What:** `README.md` starts with the address of the live page and two screenshots (`docs/`).
+- **Why:** The project is public now, as a showcase, so visitors should see at once what it does.
+  Before it became public, the Git history was started again with one commit.
+
 ### 2026-12-22 22:24 · Make it a plain website without a server program
 
 - **What:** The Python program is gone. The scripts in `dashboard/` now read the job boards from the

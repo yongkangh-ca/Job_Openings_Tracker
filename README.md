@@ -1,11 +1,22 @@
-# Job openings tracker
+# St. John's tech jobs
 
-One page with the open jobs of tech companies in St. John's, NL, and links to apply.
-It is a plain website (HTML, CSS and JavaScript): there is no server program and nothing to install.
+One page with the live job openings of 23 tech companies in St. John's, NL, and links to apply.
+
+**Open it: https://st-johns-tech-jobs.onrender.com**
+
+![The page by day: a street of colorful houses below Signal Hill](docs/screenshot-day.png)
+
+The street is Jellybean Row, the painted wooden houses of St. John's. Each house is a company, and
+its lit windows show how many of its jobs match the filters. With a dark system setting, night falls:
+
+![The same page at night, with lights in the windows](docs/screenshot-night.png)
+
+It is a plain website (HTML, CSS and JavaScript). There is no server program and nothing to install:
+your browser reads the public job boards itself.
 
 ## Use it
 
-Double-click `dashboard/index.html` in File Explorer. The page reads all job boards each time you
+Open the address above, or double-click `dashboard/index.html` on your computer. The page reads all job boards each time you
 open it, when you click **Refresh now**, and when you come back to a tab older than 30 minutes.
 
 - By default you see tech jobs in NL, or remote jobs open to Canada. These are simple word
