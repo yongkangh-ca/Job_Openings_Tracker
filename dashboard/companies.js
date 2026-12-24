@@ -58,9 +58,27 @@ const COMPANIES = [
   },
   {
     name: 'Kraken Robotics',
-    reader: readSiliconHarbour,
-    board: 'Kraken Robotics',
+    reader: readRippling,
+    board: 'kraken-robotics-inc',
     careersUrl: 'https://www.krakenrobotics.com/careers/',
+  },
+  {
+    name: 'NordSpace',
+    reader: readCollage,
+    board: 'nordspace',
+    careersUrl: 'https://secure.collage.co/jobs/nordspace',
+  },
+  {
+    name: 'Celtx (Backlight)',
+    reader: readTeamtailor,
+    board: 'https://careers.backlight.co',
+    careersUrl: 'https://careers.backlight.co/jobs',
+  },
+  {
+    name: 'GroundControl',
+    reader: readRippling,
+    board: 'groundcontrol',
+    careersUrl: 'https://ats.rippling.com/groundcontrol/jobs',
   },
   {
     name: 'Focus FS',
@@ -141,6 +159,30 @@ const COMPANIES = [
     careersUrl: 'https://clearrisk.bamboohr.com/careers',
   },
   {
+    name: 'Trudell Medical',
+    reader: readSiliconHarbour,
+    board: 'Trudell Medical',
+    careersUrl: 'https://jobs.dayforcehcm.com/en-US/tml/CANDIDATEPORTALTML',
+  },
+  {
+    name: 'Intact Financial',
+    reader: readSiliconHarbour,
+    board: 'Intact Financial',
+    careersUrl: 'https://careers.intactfc.com/jobs',
+  },
+  {
+    name: 'NetBenefit Software',
+    reader: readSiliconHarbour,
+    board: 'NetBenefit Software',
+    careersUrl: 'https://www.netbenefitsoftware.com/careers',
+  },
+  {
+    name: 'Aker Solutions',
+    reader: readSiliconHarbour,
+    board: 'Aker Solutions',
+    careersUrl: 'https://www.akersolutions.com/careers/job-search/',
+  },
+  {
     name: 'Government of NL',
     reader: readSiliconHarbour,
     board: 'Government of Newfoundland and Labrador',
@@ -148,12 +190,58 @@ const COMPANIES = [
   },
 ];
 
-// No program can read the job lists of these companies, so the page only links to them.
-const COMPANIES_TO_CHECK_BY_HAND = [
-  { name: 'Mysa', careersUrl: 'https://getmysa.com/pages/careers' },
-  { name: 'C-CORE', careersUrl: 'https://c-core.ca/working-at-c-core/' },
-  { name: 'Rutter', careersUrl: 'https://rutter.ca/careers/' },
-  { name: 'Virtual Marine', careersUrl: 'https://www.virtualmarine.ca/careers' },
-  { name: 'Genoa Design', careersUrl: 'https://genoadesign.com/careers' },
-  { name: 'Bluedrop', careersUrl: 'https://www.bluedrop.com/careers' },
-];
+// Browsers may not read the job lists of these companies, so the page only links to them.
+const COMPANIES_TO_CHECK_BY_HAND = {
+  'Ocean and energy': [
+    { name: 'Global Maritime', careersUrl: 'https://globalmaritime.careers.hibob.com/jobs' },
+    { name: 'C-CORE', careersUrl: 'https://c-core.ca/working-at-c-core/' },
+    { name: 'Rutter', careersUrl: 'https://rutter.ca/careers/' },
+    { name: 'Virtual Marine', careersUrl: 'https://www.virtualmarine.ca/careers' },
+    { name: 'Genoa Design', careersUrl: 'https://genoadesign.com/careers' },
+    { name: 'SubC Imaging', careersUrl: 'https://www.subcimaging.com/careers' },
+    { name: 'Fugro', careersUrl: 'https://fugro.wd3.myworkdayjobs.com/Careers' },
+    { name: 'Horizon Maritime', careersUrl: 'https://horizonmaritime.com/careers/' },
+    { name: 'DF Barnes', careersUrl: 'https://dfbarnes.com/careers/' },
+    { name: 'Subsea7', careersUrl: 'https://careers.subsea7.com/' },
+    { name: 'TechnipFMC', careersUrl: 'https://www.technipfmc.com/en/careers/' },
+    { name: 'ExxonMobil', careersUrl: 'https://jobs.exxonmobil.com/' },
+    { name: 'Equinor', careersUrl: 'https://equinor.wd3.myworkdayjobs.com/EQNR' },
+    { name: 'Suncor', careersUrl: 'https://www.suncor.com/en-ca/careers' },
+    { name: 'Kongsberg', careersUrl: 'https://www.kongsberg.com/careers/vacancies/' },
+    { name: 'DNV', careersUrl: 'https://www.dnv.com/careers/' },
+    { name: "Lloyd's Register", careersUrl: 'https://www.lr.org/en/careers/' },
+    { name: 'NL Hydro', careersUrl: 'https://nlhydro.com/work-with-us/' },
+    { name: 'Newfoundland Power', careersUrl: 'https://www.newfoundlandpower.com/About/Careers' },
+  ],
+  'Technology and health': [
+    { name: 'Mysa', careersUrl: 'https://getmysa.com/pages/careers' },
+    { name: 'Instrumar', careersUrl: 'https://www.instrumar.com/careers/' },
+    { name: 'Triware Technologies', careersUrl: 'https://triware.ca/careers/' },
+    { name: 'PolyUnity', careersUrl: 'https://polyunity.bamboohr.com/careers' },
+    { name: 'Fonemed', careersUrl: 'https://fonemed.applytojob.com/apply/' },
+    { name: 'eDNAtec', careersUrl: 'https://ednatec.com/discover/careers/' },
+    { name: 'AltoMaxx', careersUrl: 'https://altomaxx.com/careers/' },
+    { name: 'NavSim', careersUrl: 'https://www.navsim.com/about-navsim-technology/careers/' },
+    { name: 'Polyamyna Nanotech', careersUrl: 'https://polyamyna.ca/careers/' },
+  ],
+  'Consulting and engineering': [
+    { name: 'CGI', careersUrl: 'https://cgi.njoyn.com/corp/xweb/xweb.asp?NTKN=c&clid=21001&Page=joblisting' },
+    { name: 'Deloitte', careersUrl: 'https://careers.deloitte.ca/' },
+    { name: 'KPMG', careersUrl: 'https://kpmg.com/ca/en/careers.html' },
+    { name: 'Hatch', careersUrl: 'https://www.hatch.com/Careers' },
+    { name: 'WSP', careersUrl: 'https://www.wsp.com/en-ca/careers' },
+    { name: 'AtkinsR\u00e9alis', careersUrl: 'https://careers.atkinsrealis.com/en' },
+    { name: 'Wood', careersUrl: 'https://careers.woodgroup.com/' },
+    { name: 'Stantec', careersUrl: 'https://stantec.jobs/' },
+  ],
+  'Public sector and research': [
+    { name: 'Memorial University', careersUrl: 'https://www.mun.ca/hr/careers/' },
+    { name: 'NL Health Services', careersUrl: 'https://nlhealthservices.ca/careers/' },
+    { name: "City of St. John's", careersUrl: 'https://cityofstjohns.njoyn.com/CL4/xweb/Xweb.asp?page=joblisting&CLID=73617' },
+    { name: 'National Research Council', careersUrl: 'https://recruitment-recrutement.nrc-cnrc.gc.ca/' },
+    { name: 'Offshore Energy Regulator (C-NLOER)', careersUrl: 'https://www.cnloer.ca/careers/' },
+    { name: 'ACENET', careersUrl: 'https://www.ace-net.ca/careersinfo/' },
+    { name: 'WorkplaceNL', careersUrl: 'https://workplacenl.ca/about/careers/' },
+    { name: 'Canadian Blood Services', careersUrl: 'https://www.blood.ca/careers' },
+  ],
+};

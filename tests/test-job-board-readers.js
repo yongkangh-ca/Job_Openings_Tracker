@@ -23,13 +23,6 @@ const makeAdpPage = (jobCount, totalNumber) => ({
   })),
 });
 
-const COLLAGE_PAGE = `
-<div class="ATS"><div class="ATS-posting"><h1 class="ATS-department">Technology</h1><ul><li>
-<a class="clearfix table" href="https://secure.collage.co/jobs/acme/7">
-<div><div class="ATS-position-title">QA &amp; Test Developer</div></div>
-<div><span class="jumbo ATS-commitment-and-location">Full Time<span class="ATS-bullet-point"></span>St.
-John&#39;s, NL<span class="ATS-bullet-point"></span>Hybrid</span></div></a></li></ul></div></div>`;
-
 test('the Verafin filter checks title, place and description', async () => {
   const jobs = [
     makeGreenhouseJob('Developer - Verafin', 'Toronto'),
@@ -60,16 +53,47 @@ test('ADP reads every page', async () => {
 test('ADP gives an error when jobs are missing', () =>
   checkFails(read(readAdp, { '$skip=0': makeAdpPage(0, 5) })));
 
-test('Collage reads title, place, department and link', async () => {
-  const [opening] = await read(readCollage, { 'jobs/acme': COLLAGE_PAGE });
+test('Collage reads title, place and link', async () => {
+  const position = {
+    title: 'QA &amp; Test Developer', location: "St. John's, NL (Hybrid)", hostedUrl: 'https://x/7',
+  };
+  const [opening] = await read(readCollage, { 'positions/acme': { positions: [position] } });
   checkEqual(
-    [opening.title, opening.location, opening.department, opening.url],
-    ['QA & Test Developer', "St. John's, NL, Hybrid", 'Technology', 'https://secure.collage.co/jobs/acme/7'],
+    [opening.title, opening.location, opening.url],
+    ['QA & Test Developer', "St. John's, NL (Hybrid)", 'https://x/7'],
   );
 });
 
-test('Collage gives an error when the page is something else', () =>
-  checkFails(read(readCollage, { 'jobs/acme': '<html>Please wait</html>' })));
+test('Rippling shows a job with several places only once', async () => {
+  const job = { uuid: 'a', name: 'Developer', url: 'https://x' };
+  const jobs = [
+    { ...job, workLocation: { label: 'Dartmouth, Canada' } },
+    { ...job, workLocation: { label: 'Mount Pearl, Canada' } },
+    { ...job, uuid: 'b', workLocation: { label: 'Houston, TX' } },
+  ];
+  const openings = await read(readRippling, { 'board/acme': jobs });
+  checkEqual(
+    openings.map((opening) => opening.location),
+    ['Dartmouth, Canada; Mount Pearl, Canada', 'Houston, TX'],
+  );
+});
+
+test('Teamtailor reads its job feed', async () => {
+  const feed = `<rss xmlns:tt="https://teamtailor.com/locations"><channel><title>Acme</title><item>
+    <title>Developer</title><link>https://x/1</link><pubDate>Tue, 22 Dec 2026 06:09:15 -0500</pubDate>
+    <remoteStatus>fully</remoteStatus><tt:locations><tt:location><tt:name>Office</tt:name>
+    <tt:city>Halifax</tt:city><tt:country>Canada</tt:country></tt:location></tt:locations>
+    </item></channel></rss>`;
+  const [opening] = await read(readTeamtailor, { 'acme/jobs.rss': feed });
+  checkEqual(
+    [opening.title, opening.location, opening.url],
+    ['Developer', 'Halifax, Canada, Remote', 'https://x/1'],
+  );
+  checkEqual(opening.publishedAt.getUTCDate(), 22);
+});
+
+test('Teamtailor gives an error when the page is something else', () =>
+  checkFails(read(readTeamtailor, { 'acme/jobs.rss': '<html>Please wait</html>' })));
 
 test('Silicon Harbour keeps only the asked company, from every page', async () => {
   const job = { title: 'Dev', companyName: 'acme', url: 'https://x', createdAt: '2026-12-01' };

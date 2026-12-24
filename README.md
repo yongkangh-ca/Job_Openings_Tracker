@@ -1,6 +1,8 @@
 # St. John's tech jobs
 
-One page with the live job openings of 23 tech companies in St. John's, NL, and links to apply.
+One page with the live job openings of 30 tech companies in St. John's, NL, and links to apply.
+
+It also links to the careers pages of 44 more employers in the area.
 
 **Open it: https://st-johns-tech-jobs.onrender.com**
 
@@ -21,7 +23,7 @@ open it, when you click **Refresh now**, and when you come back to a tab older t
 
 - By default you see tech jobs in NL, or remote jobs open to Canada. These are simple word
   rules (`dashboard/opening-labels.js`) and can be wrong. Each company shows how many jobs are hidden.
-- "New" means posted in the last 7 days. Collage gives no date, so its jobs are never new.
+- "New" means posted in the last 7 days. Rippling (Kraken Robotics) gives no date, so its jobs are never new.
 - **May be closed** means that Silicon Harbour has not confirmed the job for over 3 days. Its link
   then goes to the company's careers page, because the page of a closed job is often gone.
 - The street at the top is Jellybean Row: each house is a company, and each lit window is a
@@ -39,7 +41,7 @@ A static site never sleeps. Anyone with the address can see it; it holds only pu
 
 | Reader in `dashboard/companies.js` | Source |
 |---|---|
-| `readGreenhouse`, `readAshby`, `readAdp`, `readCollage` | The company's own official job board |
+| `readGreenhouse`, `readAshby`, `readAdp`, `readCollage`, `readRippling`, `readTeamtailor` | The company's own official job board |
 | `readSiliconHarbour` | siliconharbour.dev, a local job list. It can be late or incomplete |
 
 A browser may only read a job board that allows it. BambooHR does not (checked in December 2026),
@@ -51,7 +53,8 @@ Nasdaq Verafin uses Nasdaq's Greenhouse board. The old Workday board is nearly e
 1. Open its careers page and click a job. The address shows the service, for example
    `job-boards.greenhouse.io/colabsoftware` means `readGreenhouse` with board `colabsoftware`.
    For ADP, the board is the `cid` value. For Silicon Harbour, it is the exact company name there.
-2. Add it to `dashboard/companies.js`.
+2. Add it to `dashboard/companies.js`. If no reader fits, add its link to
+   `COMPANIES_TO_CHECK_BY_HAND` in the same file.
 3. Run `tools/check-job-boards.ps1`.
 
 ## Tools and tests

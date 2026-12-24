@@ -4,6 +4,16 @@ What changed, when, and why. Newest first.
 
 ---
 
+### 2026-12-24 18:34 · Add more employers around St. John's
+
+- **What:** 7 more companies are read live (30 in total): NordSpace, Celtx, GroundControl, Trudell
+  Medical, Intact, NetBenefit and Aker Solutions. New readers: `readRippling` and `readTeamtailor`.
+  Kraken Robotics now comes from its own job board. `readCollage` uses Collage's JSON, which has dates.
+  44 more employers, like Global Maritime, are links in groups at the end of the page.
+- **Why:** The user missed many companies, for example Global Maritime. About 250 company sites were
+  checked. Most of the others use job boards that a browser may not read (HiBob, Workday, BambooHR).
+- **Also fixed:** the link to Bluedrop was dead, and no careers page was found, so it is gone.
+
 ### 2026-12-24 18:25 · Mark jobs that may be closed and check for dead links
 
 - **What:** An opening from Silicon Harbour that was not confirmed for over 3 days now says

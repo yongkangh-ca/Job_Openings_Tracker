@@ -134,6 +134,7 @@ header {
 .door-knob { fill: var(--sunlight); }
 
 .street-help { margin: 0; padding-block: 10px; background: #14303d; color: #ffffff; font-size: 15px; }
+.street-help a { color: var(--sunlight); }
 
 #filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding-block: 16px 20px; background: var(--panel); color: #ffffff; }
 #filters label { display: grid; gap: 4px; font-size: 15px; }
@@ -160,8 +161,16 @@ section { padding-block: 28px; border-bottom: 1px solid var(--line); scroll-marg
 .show-hidden { border: 0; padding: 6px 0; background: none; color: var(--link); text-align: left; }
 
 .by-hand { border: 0; padding-bottom: 56px; }
-#check-by-hand { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+.by-hand p { max-width: 70ch; }
+#check-by-hand { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 32px; }
+#check-by-hand h3 { margin: 0 0 8px; font-size: 17px; }
+#check-by-hand ul { margin: 0; padding: 0; list-style: none; }
+#check-by-hand li { padding-block: 4px; }
 
+/* On a wide screen the whole street fits, however many houses there are */
+@media (min-width: 1000px) {
+  .street-house { flex: 1 1 0; }
+}
 /* Here the sky is too narrow for the title and everything else, so some of it goes away */
 @media (max-width: 1040px) {
   .sun, .cloud.near-title { display: none; }

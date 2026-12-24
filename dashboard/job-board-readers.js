@@ -125,25 +125,52 @@ function makeAdpOpening(job, board) {
   });
 }
 
-// Collage has no public JSON, so this collects the jobs from its simple web page
 async function readCollage(board, downloader) {
-  const pageText = await downloader.getText(`https://secure.collage.co/jobs/${board}`);
-  const page = new DOMParser().parseFromString(pageText, 'text/html');
-  if (!page.querySelector('.ATS')) {
-    throw new Error('The Collage page looks different now, so its reader needs an update.');
-  }
-  return [...page.querySelectorAll(`a[href*="/jobs/${board}/"]`)].map((link) => {
-    // The page shows "Full Time (bullet) St. John's, NL (bullet) Hybrid". The bullets are
-    // elements, so the text pieces between them are: work hours, then the places.
-    const details = link.querySelector('.ATS-commitment-and-location');
-    const textPieces = [...(details?.childNodes ?? [])]
-      .filter((node) => node.nodeType === Node.TEXT_NODE)
-      .map((node) => node.textContent.trim());
+  const { positions } = await downloader.getJson(`https://api.collage.co/v1/positions/${board}`);
+  return positions.map((position) =>
+    makeOpening({
+      title: position.title,
+      url: position.hostedUrl,
+      location: position.location,
+      department: position.department,
+      date: position.createdDate,
+      dateWord: 'Listed',
+    }),
+  );
+}
+
+// Rippling repeats a job for each of its places, so put those together again
+async function readRippling(board, downloader) {
+  const jobs = await downloader.getJson(
+    `https://api.rippling.com/platform/api/ats/v1/board/${board}/jobs`,
+  );
+  const jobsById = Map.groupBy(jobs, (job) => job.uuid);
+  return [...jobsById.values()].map((sameJobs) =>
+    makeOpening({
+      title: sameJobs[0].name,
+      url: sameJobs[0].url,
+      location: sameJobs.map((job) => job.workLocation?.label).filter(Boolean).join('; '),
+      department: sameJobs[0].department?.label,
+    }),
+  );
+}
+
+// Teamtailor career sites have an RSS feed (a list of news in XML). The board is the site's address.
+async function readTeamtailor(siteUrl, downloader) {
+  const feedText = await downloader.getText(`${siteUrl}/jobs.rss`);
+  const feed = new DOMParser().parseFromString(feedText, 'application/xml');
+  if (!feed.querySelector('rss > channel')) throw new Error('This is not a Teamtailor job feed.');
+  return [...feed.querySelectorAll('item')].map((item) => {
+    const readTag = (parent, tag) => parent.getElementsByTagNameNS('*', tag)[0]?.textContent.trim();
+    const places = [...item.getElementsByTagNameNS('*', 'location')].map((place) =>
+      [readTag(place, 'city'), readTag(place, 'country')].filter(Boolean).join(', '),
+    );
     return makeOpening({
-      title: link.querySelector('.ATS-position-title')?.textContent,
-      url: link.getAttribute('href'),
-      location: textPieces.slice(1).filter(Boolean).join(', '),
-      department: link.closest('.ATS-posting')?.querySelector('.ATS-department')?.textContent,
+      title: readTag(item, 'title'),
+      url: readTag(item, 'link'),
+      location: addRemoteWord(places.join('; '), readTag(item, 'remoteStatus') === 'fully'),
+      department: readTag(item, 'department'),
+      date: readTag(item, 'pubDate'),
     });
   });
 }

@@ -175,6 +175,16 @@ function describeOpening(opening) {
     .join(' \u00b7 ');
 }
 
+function makeCheckByHandGroup([groupName, companies]) {
+  const heading = document.createElement('h3');
+  heading.textContent = groupName;
+  const list = document.createElement('ul');
+  list.append(...companies.map(makeCheckByHandItem));
+  const group = document.createElement('div');
+  group.append(heading, list);
+  return group;
+}
+
 function makeCheckByHandItem(company) {
   const link = document.createElement('a');
   link.textContent = company.name;
@@ -196,7 +206,9 @@ function toggleInSet(set, value) {
 }
 
 function startPage() {
-  element('check-by-hand').replaceChildren(...COMPANIES_TO_CHECK_BY_HAND.map(makeCheckByHandItem));
+  element('check-by-hand').replaceChildren(
+    ...Object.entries(COMPANIES_TO_CHECK_BY_HAND).map(makeCheckByHandGroup),
+  );
   element('filters').addEventListener('input', drawPage);
   element('filters').addEventListener('submit', (event) => event.preventDefault());
   element('refresh-button').addEventListener('click', refreshPage);

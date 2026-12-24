@@ -9,8 +9,9 @@
   <meta name="robots" content="noindex">
   <!-- The browser refuses everything that is not on this list. A new job board must be added here. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src
-    https://boards-api.greenhouse.io https://api.ashbyhq.com https://secure.collage.co
-    https://workforcenow.adp.com https://siliconharbour.dev">
+    https://boards-api.greenhouse.io https://api.ashbyhq.com https://api.collage.co
+    https://api.rippling.com https://careers.backlight.co https://workforcenow.adp.com
+    https://siliconharbour.dev">
   <title>St. John's tech jobs</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="stylesheet" href="dashboard.css">
@@ -55,7 +56,8 @@
     </div>
     <nav id="street" aria-label="Companies"></nav>
   </header>
-  <p class="street-help">Each house is a company, and lit windows show its matching jobs. Click a house to go there.</p>
+  <p class="street-help">Each house is a company, and lit windows show its matching jobs. Click a house to go there.
+    <a href="#more-employers">More employers</a> are at the end of the page.</p>
 
   <form id="filters">
     <label class="search-label">Search
@@ -81,10 +83,12 @@
 
   <main>
     <div id="company-list"></div>
-    <section class="by-hand">
-      <h2>Check these by hand</h2>
-      <p>This page cannot read the job lists of these companies.</p>
-      <ul id="check-by-hand"></ul>
+    <section class="by-hand" id="more-employers">
+      <h2>More employers to check by hand</h2>
+      <p>These employers are in or near St. John's too, but browsers may not read their job lists.
+        The links go to their own careers pages. On the pages of large companies, search for
+        "St. John's" or "Newfoundland".</p>
+      <div id="check-by-hand"></div>
     </section>
   </main>
 
